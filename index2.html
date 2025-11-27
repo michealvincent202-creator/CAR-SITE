@@ -19,10 +19,18 @@
       height: 200px;
       object-fit: cover;
       width: 100%;
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  filter 280ms ease, box-shadow 280ms ease;
     }
     
     .car-card {
       margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    
+    .car-card:hover .card-img-top {
+      transform: scale(1.08) translateZ(0);
+      filter: brightness(1.1) saturate(1.15);
     }
     
     .row-cols-md-3 > * {
@@ -39,6 +47,104 @@
         font-size: 14px;
         background-color: #f8f9fa;
       }
+    }
+    /* Make sure anchored sections are not hidden behind the fixed navbar */
+    #about, #services, #fleet, #testimonials, #contact {
+      scroll-margin-top: 5rem; /* adjust if your navbar height changes */
+    }
+    /* Smooth scrolling for in-page links */
+    html { scroll-behavior: smooth; }
+
+    /* Navbar hover/focus effects and scrolled state */
+    .navbar {
+      transition: background-color 220ms ease, box-shadow 220ms ease, padding 220ms ease;
+    }
+    .navbar .nav-link {
+      transition: color 160ms ease, transform 160ms ease;
+      position: relative;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus {
+      color: #0d6efd !important;
+      transform: translateY(-3px);
+    }
+    .navbar .nav-link:focus {
+      outline: 3px solid rgba(13,110,253,0.15);
+      outline-offset: 4px;
+    }
+    .navbar-scrolled {
+      background-color: rgba(255,255,255,0.95) !important;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+    .navbar-scrolled .navbar-brand img {
+      width: 130px; /* slightly smaller when scrolled */
+      transition: width 220ms ease;
+    }
+
+    /* Get Started button in navbar - hover/focus/active */
+    .navbar .btn-getstarted {
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      will-change: transform, box-shadow;
+    }
+    .navbar .btn-getstarted:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(13,110,253,0.18);
+      background-color: #0b5ed7; /* slightly darker */
+    }
+    .navbar .btn-getstarted:focus {
+      outline: 3px solid rgba(13,110,253,0.18);
+      outline-offset: 4px;
+    }
+    .navbar .btn-getstarted:active {
+      transform: translateY(-1px) scale(0.99);
+      box-shadow: 0 6px 18px rgba(13,110,253,0.12);
+    }
+    /* Animated gradient + pulse for getstarted button */
+    .navbar .btn-getstarted {
+      background-image: linear-gradient(90deg, #0d6efd 0%, #0b5ed7 50%, #6610f2 100%);
+      background-size: 200% 100%;
+      color: #fff;
+      border: none;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 8px 20px rgba(11,94,215,0.14); }
+      50% { box-shadow: 0 18px 36px rgba(11,94,215,0.18); }
+      100% { box-shadow: 0 8px 20px rgba(11,94,215,0.14); }
+    }
+
+    .navbar .btn-getstarted:hover {
+      transform: translateY(-4px) scale(1.02);
+      animation: gradientShift 3s linear infinite, pulseGlow 1.8s ease-in-out infinite;
+      background-color: unset;
+    }
+
+    .navbar .btn-getstarted:active { animation: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .navbar .btn-getstarted,
+      .navbar .btn-getstarted:hover,
+      .navbar .btn-getstarted:focus {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* Scroll animations */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 620ms cubic-bezier(.2,.9,.3,1), transform 620ms cubic-bezier(.2,.9,.3,1);
+      will-change: transform, opacity;
+    }
+    .animate-on-scroll.in-view {
+      opacity: 1;
+      transform: none;
     }
     
 
@@ -79,7 +185,7 @@
                 </li>
                 </ul>
 
-                <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary me-3"
+                <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-getstarted me-3"
                   data-mdb-ripple-color="dark"
                   onclick="window.location.href='getstarted.php'">
                   <i class="fas fa-user-plus me-2"></i> getstarted
@@ -1362,7 +1468,7 @@
     </section>
 <br><br>
 
-    <section  id="Testimonials"  >
+  <section id="testimonials">
       <!-- Carousel wrapper -->
 <div id="carouselMultiItemExample" data-mdb-carousel-init class="carousel slide carousel-dark text-center my-5" data-mdb-ride="carousel">
   <!-- Controls -->
@@ -1378,11 +1484,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(1).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">Anna Deynah</h5>
-            <p>UX Designer</p>
+            <p>Human resource manager</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quod eos id
-              officiis hic tenetur quae quaerat ad velit ab hic tenetur.
+              oversees all people-related functions to ensure smooth operations and a productive workforce. This role is responsible for recruiting skilled staff, managing employee performance, coordinating training programs, and maintaining compliance with labor regulations.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1398,11 +1503,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(32).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">John Doe</h5>
-            <p>Web Developer</p>
+            <p>manager</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis
-              suscipit laboriosam, nisi ut aliquid commodi.
+              The manager develops policies that support excellent customer service, operational efficiency, and a positive work culture.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1420,11 +1524,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(10).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">Maria Kate</h5>
-            <p>Photographer</p>
+            <p>Secretery</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis
-              praesentium voluptatum deleniti atque corrupti.
+              provides essential administrative support to ensure smooth daily operations within an organization.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1447,11 +1550,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(3).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">John Doe</h5>
-            <p>UX Designer</p>
+            <p>Customer service</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quod eos id
-              officiis hic tenetur quae quaerat ad velit ab hic tenetur.
+              oversees all customer-facing activities to ensure clients receive efficient, professional, and high-quality service.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1467,11 +1569,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(4).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">Alex Rey</h5>
-            <p>Web Developer</p>
+            <p>Finance and Accounting manager</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis
-              suscipit laboriosam, nisi ut aliquid commodi.
+              oversees all financial operations to ensure accuracy, transparency, and compliance with financial standards.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1489,11 +1590,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(5).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">Maria Kate</h5>
-            <p>Photographer</p>
+            <p>Front desk Representative</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis
-              praesentium voluptatum deleniti atque corrupti.
+             responsible for welcoming customers, handling inquiries, and managing the rental process efficiently.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1516,11 +1616,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(6).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">Anna Deynah</h5>
-            <p>UX Designer</p>
+            <p>Logistics coodinator</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quod eos id
-              officiis hic tenetur quae quaerat ad velit ab hic tenetur.
+              manages the movement, allocation, and timely availability of vehicles across locations.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1536,11 +1635,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(8).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">John Doe</h5>
-            <p>Web Developer</p>
+            <p>Vehicle Maintanance Technician</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis
-              suscipit laboriosam, nisi ut aliquid commodi.
+              responsible for inspecting, servicing, and repairing vehicles to ensure they remain safe, reliable, and ready for customers.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1558,11 +1656,10 @@
               src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(7).webp" alt="avatar"
               style="width: 150px;" />
             <h5 class="mb-3">Maria Kate</h5>
-            <p>Photographer</p>
+            <p>Dispatch officer</p>
             <p class="text-muted">
               <i class="fas fa-quote-left pe-2"></i>
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis
-              praesentium voluptatum deleniti atque corrupti.
+              manages the assignment and movement of vehicles and drivers to meet customer demands efficiently. The role includes receiving booking details, scheduling drivers, coordinating pickup and drop-off times, and ensuring vehicles are dispatched promptly.
             </p>
             <ul class="list-unstyled d-flex justify-content-center text-warning mb-0">
               <li><i class="fas fa-star fa-sm"></i></li>
@@ -1594,7 +1691,7 @@
 <!-- Carousel wrapper -->
     </section>
 
-    <section style="background-color: black;">
+  <section id="contact" style="background-color: black;">
       <!-- Footer -->
 <footer class="text-center text-lg-start bg-primary text-white">
   <!-- Section: Social media -->
@@ -1642,7 +1739,7 @@
             <i class="fas fa-gem me-3"></i>Vizzy Car Rentals
           </h6>
           <p>
-            
+            <img src="images/car logo.png" alt="Vizzy Car Rentals logo" width="140" style="display:block; margin-top:0.25rem;" />
           </p>
         </div>
         <!-- Grid column -->
